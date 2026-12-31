@@ -1,3 +1,8 @@
+## 오른쪽 메뉴의 [Releases](../../releases) 버튼을 누르면<br>프로그램과 사용설명서를 받을 수 있습니다.
+
+## Click the [Releases](../../releases) button in the right-hand menu<br>to download the program and the user manual.
+
+
 # TANK-LSTM
 Dr. Kwak's TANK Model Package is a Windows program that simulates runoff with TANK-LSTM, a serial tank model embedded in an LSTM. It builds basin networks from a map of Korea, uses built-in hourly rainfall and discharge data, and runs daily long-term, daily water balance and hourly flood event simulations. Korean/English UI; works offline.
 
