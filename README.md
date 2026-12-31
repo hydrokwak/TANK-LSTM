@@ -1,6 +1,6 @@
-## 오른쪽 메뉴의 [Releases](../../releases) 버튼을 누르면<br>프로그램과 사용설명서를 받을 수 있습니다.
+## [Releases](../../releases) 버튼을 누르면<br>프로그램과 사용설명서를 받을 수 있습니다.
 
-## Click the [Releases](../../releases) button in the right-hand menu<br>to download the program and the user manual.
+## Click the [Releases](../../releases) <br>to download the program and the user manual.
 
 
 # TANK-LSTM
