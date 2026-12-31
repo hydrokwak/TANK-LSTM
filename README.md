@@ -6,7 +6,7 @@
 # TANK-LSTM
 Dr. Kwak's TANK Model Package is a Windows program that simulates runoff with TANK-LSTM, a serial tank model embedded in an LSTM. It builds basin networks from a map of Korea, uses built-in hourly rainfall and discharge data, and runs daily long-term, daily water balance and hourly flood event simulations. Korean/English UI; works offline.
 
-곽박사 탱크모형팩은 직렬 탱크(TANK)모형을 LSTM 안에 넣은 TANK-LSTM으로 유역의 유출을 모의하는 윈도 프로그램입니다. 지도에서 유역을 고르면 소유역과 하도로 된 유역 네트워크를 자동으로 구성하고, 내장된 전국 1시간 강수량(1980년 이후)과 수위·유량자료(2000년 이후)로 입력 자료를 만듭니다. 1일 단위 장기간 모의와 물수지 모의, 1시간 단위 홍수사상 모의를 할 수 있고, 결과는 엑셀과 그림으로 저장합니다. 국문·영문 화면을 지원하며 인터넷이 없는 PC에서도 실행됩니다.
+곽박사 탱크모형팩은 탱크(TANK)모형을 LSTM으로 보정하는 TANK-LSTM으로 유역의 유출을 모의하는 윈도 프로그램입니다. 지도에서 유역을 고르면 소유역과 하도로 된 유역 네트워크를 자동으로 구성하고, 내장된 전국 1시간 강수량(1980년 이후)과 수위·유량자료(2000년 이후)로 입력 자료를 만듭니다. 1일 단위 장기간 모의와 물수지 모의, 1시간 단위 홍수사상 모의를 할 수 있고, 결과는 엑셀과 그림으로 저장합니다. 국문·영문 화면을 지원하며 인터넷이 없는 PC에서도 실행됩니다.
 
 # 곽박사 탱크모형팩 (Dr. Kwak's TANK Model Package)
 
@@ -126,30 +126,6 @@ TANK-LSTM은 직렬 탱크모형을 LSTM 셀 안에 넣은 모형입니다. LSTM
 
 결과는 프로젝트 폴더의 `결과` 폴더에 학습한 모형(`.tanklstm`), 결과 엑셀(`.xlsx`), 날짜별 값(`.csv`, 장기간·물수지 모의), 그림(`.png`), 계산 기록(`.txt`)으로 저장됩니다. 결과 파일은 화면 언어와 관계없이 국문으로 만들어집니다.
 
-## 명령 줄로 실행하기
-
-`TankModelPackage_Core.exe`를 사용하면 화면 없이 학습과 유출모의를 할 수 있습니다. 이 파일이 있는 `1_실행파일\TankModelPackage` 폴더에서 명령 프롬프트를 열어 실행합니다.
-
-```bat
-rem 사용법 보기
-TankModelPackage_Core.exe help
-
-rem 예시 프로젝트(가상유역) 꺼내기
-TankModelPackage_Core.exe examples D:\유출분석
-
-rem 빠른 학습, 유출모의
-TankModelPackage_Core.exe train --project "D:\유출분석\예시_가상유역\가상유역_장기간.tkprj" ^
-  --prefix 학습2_ --fast --update-project
-TankModelPackage_Core.exe simulate --project "D:\유출분석\예시_가상유역\가상유역_장기간.tkprj" ^
-  --prefix 모의2_
-
-rem 내장된 수위·유량자료에서 관측소를 찾아 엑셀로 저장
-TankModelPackage_Core.exe flowdata stations --find 왕숙천
-TankModelPackage_Core.exe flowdata export --code 1018630 --out D:\유출분석
-```
-
-다른 프로그램에서 부를 때는 `--progress json`과 `--result-json 파일.json`으로 진행 상황과 결과를 받습니다. 종료 코드 0은 성공입니다. 전체 사용법은 「도움말」 > 「핵심 계산 모듈 사용법(코드 설명)」에서도 볼 수 있습니다.
-
 ## 폴더 구성
 
 ZIP을 풀면 다음과 같습니다. 설치 파일로 설치한 폴더에는 `2_소스코드`가 없습니다.
@@ -239,7 +215,7 @@ For flood forecasting at 10-minute and 1-hour time steps, please use Dr. Kwak's 
 
 ## Model
 
-TANK-LSTM embeds a serial tank model in an LSTM cell. At each time step, the LSTM sets the infiltration coefficient of the first tank (b1), the height of its lower side outlet (h11) and, in long-term and water balance simulation, the evapotranspiration coefficient (kE). Storage and runoff are computed with the tank model equations. The other parameters are constant for each basin. A tank model with all parameters fixed (F0) is also computed, so the two models can be compared.
+TANK-LSTM embeds a tank model with LSTM. At each time step. Storage and runoff are computed with the tank model equations. The other parameters are constant for each basin. A tank model with all parameters fixed (F0) is also computed, so the two models can be compared.
 
 Training has two stages: the basin parameters are calibrated first, and then the neural network is trained. The data are split 8:1:1 into training, validation and test sets, in time order for long-term and water balance simulation and at random for flood events.
 
@@ -324,29 +300,6 @@ The data interval can be 10 minutes, 1 hour or 1 day. Data finer than the time s
 
 Results are saved in the folder `결과` (results) of the project: the trained model (`.tanklstm`), workbooks (`.xlsx`), daily values (`.csv`, long-term and water balance simulation), figures (`.png`) and logs (`.txt`). Result files are always written in Korean.
 
-## Command line
-
-`TankModelPackage_Core.exe` trains models and simulates runoff without the graphical interface. Open a command prompt in the folder `1_실행파일\TankModelPackage`, where the file is located.
-
-```bat
-rem Show the usage (in Korean)
-TankModelPackage_Core.exe help
-
-rem Extract the example projects (synthetic basin)
-TankModelPackage_Core.exe examples D:\Runoff
-
-rem Fast training and runoff simulation
-TankModelPackage_Core.exe train --project "D:\Runoff\예시_가상유역\가상유역_장기간.tkprj" ^
-  --prefix Train2_ --fast --update-project
-TankModelPackage_Core.exe simulate --project "D:\Runoff\예시_가상유역\가상유역_장기간.tkprj" ^
-  --prefix Sim2_
-
-rem Find stations in the built-in stage and discharge data, and save the data of one station to Excel
-TankModelPackage_Core.exe flowdata stations --find 왕숙천
-TankModelPackage_Core.exe flowdata export --code 1018630 --out D:\Runoff
-```
-
-To call it from another program, use `--progress json` and `--result-json file.json` to receive the progress and the results. Exit code 0 means success. The full usage in English is under **Help** > **Core computation module usage (code guide)** in the English interface.
 
 ## Folder structure
 
